@@ -1,0 +1,9 @@
+# The SaaS tenants and how their APIs misbehave. Rates per call.
+systems:
+  entra:  {label: "Entra ID / M365", rate_per_min: 60, transient: 0.02, consistency_min: 0}
+  google: {label: "Google Workspace", rate_per_min: 40, transient: 0.03, consistency_min: 2}
+  slack:  {label: "Slack", rate_per_min: 20, transient: 0.02, consistency_min: 3}
+  intune: {label: "Intune", rate_per_min: 30, transient: 0.04, consistency_min: 0}
+  jamf:   {label: "JAMF Pro", rate_per_min: 30, transient: 0.04, consistency_min: 0}
+  ai:     {label: "Copilot / Claude seats", rate_per_min: 30, transient: 0.02, consistency_min: 0}
+licence_pools: {M365_E3: 260, COPILOT: 90, CLAUDE: 100}

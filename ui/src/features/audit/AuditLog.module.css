@@ -1,0 +1,12 @@
+.log { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+.row {
+  display: grid; grid-template-columns: 6rem 12rem 10rem 12rem 1fr; gap: var(--space-3);
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); font-size: var(--step--1); align-items: baseline;
+}
+.when { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.who { overflow: hidden; text-overflow: ellipsis; }
+.decision { border-left: 3px solid var(--closed); padding-left: var(--space-2); }
+.row[data-decision="deny"] .decision { border-color: var(--open); }
+.row[data-decision="escalate"] .decision, .row[data-decision="approval"] .decision { border-color: var(--script); }
+.rule { color: var(--ink-2); }
+@media (max-width: 760px) { .row { grid-template-columns: 5rem 1fr; } .rule { grid-column: 1 / 3; } }

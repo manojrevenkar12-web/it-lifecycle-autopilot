@@ -1,0 +1,79 @@
+# The service (HR webhook, Slack events, API) plus two CronJobs that call it: due jobs every
+# 5 minutes and the reconcile at 02:00. One replica: SQLite on a volume is the state store.
+apiVersion: v1
+kind: Namespace
+metadata: {name: it-autopilot}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: ila-data, namespace: it-autopilot}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ila, namespace: it-autopilot}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: ila}}
+  template:
+    metadata:
+      labels: {app: ila}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "8890"}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 1000, fsGroup: 1000}
+      containers:
+        - name: ila
+          image: ghcr.io/manojrevenkar12-web/it-lifecycle-autopilot:latest
+          ports: [{containerPort: 8890}]
+          envFrom: [{secretRef: {name: ila-secrets}}]  # SLACK_SIGNING_SECRET, HR_WEBHOOK_SECRET, ANTHROPIC_API_KEY, tenant credentials
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe: {httpGet: {path: /healthz, port: 8890}, periodSeconds: 10}
+          livenessProbe: {httpGet: {path: /healthz, port: 8890}, periodSeconds: 30}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 512Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: ila-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: ila, namespace: it-autopilot}
+spec:
+  selector: {app: ila}
+  ports: [{port: 80, targetPort: 8890}]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: ila-run-due, namespace: it-autopilot}
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: call
+              image: curlimages/curl:8.10.1
+              args: ["-fsS", "-X", "POST", "http://ila.it-autopilot.svc/v1/jobs/run"]
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: ila-reconcile, namespace: it-autopilot}
+spec:
+  schedule: "0 2 * * *"
+  timeZone: Europe/Berlin
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: call
+              image: curlimages/curl:8.10.1
+              args: ["-fsS", "-X", "POST", "http://ila.it-autopilot.svc/v1/reconcile"]

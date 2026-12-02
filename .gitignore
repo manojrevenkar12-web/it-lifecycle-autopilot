@@ -1,0 +1,10 @@
+__pycache__/
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+results/parts/
+*.sqlite
+ui/node_modules/
+ui/dist/

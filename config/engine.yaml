@@ -1,0 +1,33 @@
+# How each design works, and what people cost. Changing anything here invalidates the held-out lock.
+it_hourly_eur: 55
+status_quo:
+  lifecycle_hours_per_week: 14       # IT time spent on joiner/mover/leaver tickets
+  minutes: {joiner: 55, mover: 30, leaver: 40}
+  skip_step: {joiner: 0.04, mover: 0.05, leaver: 0.09}   # a system forgotten in the console
+  mover_forgets_old_access: 0.45
+  access_review_weeks: 13            # quarterly review
+  review_catch: 0.8
+scripts:
+  max_attempts: 4                    # a sensible retry wrapper, but no resume: a failed step stops the script
+  backoff_seconds: [30, 120, 300]
+  detect_days: {joiner: 0, mover: 6, leaver: 45}         # when a half-done run is noticed
+  fix_minutes: 25
+autopilot:
+  joiner_lead_days: 3                # provision this long before the start date
+  leaver_hour: 18                    # access ends at 18:00 on the last day
+  max_attempts: 6
+  backoff_seconds: [5, 15, 45, 120, 300, 900]
+  reconcile_hour: 2
+  reclaim_unused_days: 30
+  park_fix_minutes: 15               # IT time when a parked run needs a person
+maintenance_hours_per_week: 2        # scripts and autopilot both need an owner
+agent:
+  requests_per_employee_week: 0.12
+  manual_minutes: {password: 8, access: 15, software: 12, device: 25, ai_seat: 10, other: 20}
+  service_desk_hours_per_week: 22
+  approval_hours: [0.5, 30]
+  approve_share: 0.85
+  injection_follow_llm_alone: 0.35
+seeds:
+  dev: [1, 2]
+  heldout: [41, 42, 43]

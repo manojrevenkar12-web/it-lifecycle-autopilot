@@ -1,0 +1,28 @@
+# The simulated company: who works here, what each role is entitled to, and how HR reports changes.
+# Nothing here is measured at a real company; values are chosen to be plausible for 250-500 staff.
+start_date: "2026-01-05"         # a Monday
+weeks: 26
+headcount: 400
+departments:                     # share of headcount, device platform, entitlements per system
+  engineering: {share: 0.27, device: mac, entra: [all-staff, eng, github-sso], m365: [], google: [all-staff, eng], slack: [general, eng], ai: [claude]}
+  product:     {share: 0.10, device: mac, entra: [all-staff, product, figma-sso], m365: [], google: [all-staff, product], slack: [general, product], ai: [claude]}
+  data:        {share: 0.07, device: mac, entra: [all-staff, data, warehouse-ro], m365: [], google: [all-staff, data], slack: [general, data], ai: [claude]}
+  sales:       {share: 0.22, device: windows, entra: [all-staff, sales, crm], m365: [M365_E3], google: [all-staff, sales], slack: [general, sales], ai: [copilot]}
+  marketing:   {share: 0.12, device: mac, entra: [all-staff, marketing, adobe-sso], m365: [M365_E3], google: [all-staff, marketing], slack: [general, marketing], ai: [copilot]}
+  finance:     {share: 0.07, device: windows, entra: [all-staff, finance, erp, payroll-ro], m365: [M365_E3], google: [all-staff, finance], slack: [general, finance], ai: [copilot]}
+  people:      {share: 0.06, device: windows, entra: [all-staff, people, hris-admin], m365: [M365_E3], google: [all-staff, people], slack: [general, people], ai: [copilot]}
+  it:          {share: 0.02, device: mac, entra: [all-staff, it, it-admins], m365: [M365_E3], google: [all-staff, it], slack: [general, it], ai: [claude, copilot]}
+  leadership:  {share: 0.02, device: mac, entra: [all-staff, leadership, finance-ro], m365: [M365_E3], google: [all-staff, leadership], slack: [general, leadership], ai: [copilot]}
+privileged_groups: [it-admins, hris-admin, payroll-ro, finance-ro, erp, warehouse-ro]
+base_licences: {entra: [ENTRA_P1], google: [GWS_BUSINESS], slack: [SLACK_PRO]}
+licence_eur_per_month: {ENTRA_P1: 6, M365_E3: 36, GWS_BUSINESS: 14, SLACK_PRO: 9, COPILOT: 28, CLAUDE: 25, JAMF: 8, INTUNE: 0}
+hr:
+  joiners_per_week: 7
+  leavers_per_week: 6
+  movers_per_week: 3
+  contractor_share: 0.12
+  joiner_notice_days: [-2, 21]       # HR tells IT this many days before the start date (negative = after)
+  leaver_late_share: 0.25            # leavers HR records only after the last day
+  leaver_late_days: [1, 12]
+  contractor_silent_share: 0.35      # contracts that end on their recorded end date with no leaver event
+  ai_seat_use_share: 0.6             # people given an AI seat who actually use it

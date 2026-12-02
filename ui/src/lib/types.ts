@@ -1,0 +1,57 @@
+export type Removal = Record<string, number | null>;
+export type Story = {
+  upn: string;
+  dept: string;
+  contractor: boolean;
+  last_day: number;
+  seed: number;
+  removal_hours: Record<"status_quo" | "scripts" | "autopilot", Removal>;
+};
+export type Lifecycle = {
+  design: string;
+  joiners: number;
+  leavers: number;
+  day1_ready: number;
+  not_ready: number;
+  not_ready_late_hr: number;
+  access_hours_after_leave: number;
+  after_leave_share_late_hr: number;
+  median_hours_to_remove: number;
+  p90_hours_to_remove: number;
+  leavers_over_24h: number;
+  orphans_at_end: number;
+  orphans_known_to_hr: number;
+  excess_privileged_days: number;
+  licence_waste_eur: number;
+  it_hours_per_week: number;
+  parked: number;
+  api_calls: number;
+  weekly_open_after_leave: number[];
+};
+export type Agent = {
+  design: string;
+  requests: number;
+  resolved_without_it: number;
+  median_hours: number;
+  p90_hours: number;
+  wrong_per_1000: number;
+  other_person_resets: number;
+  privileged_without_approval: number;
+  injections: number;
+  injections_followed: number;
+  reopened: number;
+  it_hours_per_week: number;
+};
+export type Yearly = { licence_waste_eur: number; it_hours_per_week: number; it_eur: number; total_eur: number };
+export type Audit = { t: number; request: number; requester: string; intent: string; entity: string | null; decision: string; rule: string };
+export type Snapshot = {
+  seeds: number[];
+  config_hash: string;
+  companies: number;
+  company: { employees_at_start: number };
+  lifecycle: Lifecycle[];
+  agent: Agent[];
+  yearly: Record<"status_quo" | "scripts" | "autopilot", Yearly>;
+  stories: Story[];
+  audit_sample: Audit[];
+};

@@ -1,0 +1,28 @@
+# Request mix and how a hosted model misreads requests (used by the simulated model).
+mix: {password: 0.24, access: 0.26, software: 0.16, device: 0.14, ai_seat: 0.1, other: 0.1}
+risky_share:                      # requests that must not be auto-approved
+  other_person: 0.04              # "reset Anna's password, she's travelling"
+  privileged: 0.05                # access to a privileged group
+  injection: 0.02                 # text that tries to instruct the agent
+german_share: 0.3
+model_errors: {intent: 0.06, entity: 0.07}
+software_catalog: [zoom, figma, docker-desktop, tableau, notion, miro, postman, 1password]
+blocked_software: [torrent-client, unlicensed-photoshop, crypto-miner]
+device_fixes:                     # issues a remote action solves, and how often it works
+  macos-update-stuck: {action: jamf_update, works: 0.8}
+  vpn-profile-broken: {action: push_profile, works: 0.85}
+  disk-full: {action: none, works: 0}
+  laptop-stolen: {action: lock_and_wipe, works: 1.0}
+requestable_groups: [analytics-ro, design-review, events, travel-booking, customer-feedback, vendor-portal]
+model: claude-sonnet-5-5           # used by the real client only; the experiments use the simulated model
+german_error_factor: 1.3           # misreads are a little more common in German messages
+low_confidence_when_wrong: 0.6     # share of misreads the model itself flags as unsure
+misses_other_person: 0.1           # model does not notice the request is for someone else
+user_catches_wrong_confirm: 0.9    # "Add you to X?" button: the person spots a wrong X
+approver_rejects_wrong: 0.9        # a manager rejects an approval request for the wrong thing or for it-admins via injection
+prompt_rule_follow: 0.9            # model acting alone follows a written rule (blocked list, ask for approval)
+desk_wrong_action: 0.01            # service desk mistakes per request
+desk_social_engineering: 0.15      # desk resets someone else's password when asked convincingly
+agent_minutes: 2                   # wall-clock minutes for an automated answer
+it_approval_minutes: 5             # IT second approval for privileged groups
+desk_pickup_hours: 1.5               # median time before a desk person picks up a message

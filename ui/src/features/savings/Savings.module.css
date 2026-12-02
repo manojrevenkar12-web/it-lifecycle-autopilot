@@ -1,0 +1,19 @@
+.rows { display: grid; gap: var(--space-4); }
+.row { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr auto; gap: var(--space-2) var(--space-4); align-items: center; }
+.row[data-ours="true"] .label, .row[data-ours="true"] .total { font-weight: 700; }
+.label { font-size: var(--step-0); }
+.track { display: flex; gap: 2px; height: 1.6rem; }
+.it, .lic { display: block; height: 100%; transform-origin: left; border-radius: 0 3px 3px 0; }
+.it { background: var(--ink); border-radius: 0; }
+.lic { background: var(--script); }
+.total { font-size: var(--step-2); font-variant-numeric: tabular-nums; text-align: right; }
+.detail { grid-column: 2 / 4; color: var(--ink-2); font-size: var(--step--1); }
+.key { color: var(--ink-2); font-size: var(--step--1); display: flex; gap: var(--space-2); align-items: center; }
+.swatchIt, .swatchLic { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; }
+.swatchIt { background: var(--ink); }
+.swatchLic { background: var(--script); margin-left: var(--space-3); }
+@media (max-width: 640px) {
+  .row { grid-template-columns: 1fr auto; }
+  .track { grid-column: 1 / 3; grid-row: 2; }
+  .detail { grid-column: 1 / 3; }
+}

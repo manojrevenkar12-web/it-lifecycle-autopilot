@@ -1,0 +1,54 @@
+/* Tokens. Palette: steel-blue paper and navy ink from an access badge; red marks access that is still open,
+   green marks access closed; amber is for the scripted design. */
+:root {
+  --paper: #e8edf3;
+  --surface: #f7f9fb;
+  --band: #dbe2ea;
+  --ink: #14202e;
+  --ink-2: #435366;
+  --ink-3: #6a7a8c;
+  --rule: #c5cfdb;
+  --rule-strong: #8796a8;
+  --open: #c13b2f;
+  --open-soft: #f2d2cd;
+  --closed: #2b7a57;
+  --closed-soft: #cfe6da;
+  --script: #d9a33a;
+  --tickets: #c13b2f;
+  --auto: #1f5fa8;
+  --font: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --step--1: 0.84rem;
+  --step-0: 1rem;
+  --step-1: 1.19rem;
+  --step-2: 1.6rem;
+  --step-3: 2.15rem;
+  --step-4: 3.4rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 4rem;
+  --radius: 3px;
+  --measure: 68ch;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.5; }
+body { min-height: 100vh; }
+h1, h2, h3 { line-height: 1.15; font-weight: 700; }
+code { font-size: 0.92em; background: var(--band); padding: 0 0.25em; border-radius: var(--radius); }
+a { color: var(--auto); }
+:focus-visible { outline: 3px solid var(--auto); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 700; font-size: var(--step--1); color: var(--ink-2); vertical-align: bottom; }
+th, td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); }
+td.num, th.num { text-align: right; }
+td.num { white-space: nowrap; }
+tr.ours td { background: var(--surface); font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+table { min-width: 56rem; }
+tbody th[scope="row"] { min-width: 15rem; font-size: var(--step-0); color: var(--ink); font-weight: 400; }
+tr.ours th[scope="row"] { font-weight: 700; background: var(--surface); }
+thead th { min-width: 5.5rem; }
