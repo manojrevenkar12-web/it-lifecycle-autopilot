@@ -27,6 +27,7 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+$script:LogFile = $LogPath
 
 function Write-Step {
     param([string]$Step, [string]$Detail, [string]$Outcome)
@@ -38,7 +39,7 @@ function Write-Step {
         detail  = $Detail
         outcome = $Outcome
     }
-    ($entry | ConvertTo-Json -Compress) | Add-Content -Path $LogPath
+    ($entry | ConvertTo-Json -Compress) | Add-Content -Path $script:LogFile
     Write-Verbose -Message "$Step $Detail $Outcome"
 }
 
